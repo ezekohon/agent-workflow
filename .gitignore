@@ -1,0 +1,19 @@
+# Sub-repos (each has its own git) — list yours here, one per line
+# backend/
+# frontend/
+
+# Worktrees
+worktrees/
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]

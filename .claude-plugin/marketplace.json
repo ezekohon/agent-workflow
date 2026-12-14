@@ -1,0 +1,11 @@
+{
+  "name": "agent-workflow",
+  "owner": { "name": "agent-workflow" },
+  "plugins": [
+    {
+      "name": "agent-workflow",
+      "source": "./",
+      "description": "Ticket-to-PR workflow skills and git guard hook. See docs/PLUGIN.md."
+    }
+  ]
+}

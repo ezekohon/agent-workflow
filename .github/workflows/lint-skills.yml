@@ -1,0 +1,21 @@
+name: Lint skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: |
+          python -m unittest discover -s .claude/hooks -p "test_*.py"
+          python -m unittest discover -s .claude/scripts -p "test_*.py"
+      - name: Skill references
+        run: python .claude/scripts/lint_skill_refs.py

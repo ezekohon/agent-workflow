@@ -1,0 +1,20 @@
+{
+  "name": "agent-workflow",
+  "version": "1.0.0",
+  "description": "Ticket-to-PR workflow skills: investigate, implement, review, verify, ship, and Linear handoffs. Plus a git guard hook.",
+  "skills": "./.claude/skills/",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/guard_git.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
