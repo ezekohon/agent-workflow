@@ -7,7 +7,7 @@ This repo is also a plugin marketplace. Installing the `agent-workflow` plugin a
 From GitHub (once this repo is pushed):
 
 ```
-/plugin marketplace add <owner>/agent-workflow
+/plugin marketplace add ezekohon/agent-workflow
 /plugin install agent-workflow@agent-workflow
 ```
 
@@ -25,7 +25,7 @@ To pin it for a whole team, add it to a project's `.claude/settings.json`:
 ```json
 {
   "extraKnownMarketplaces": {
-    "agent-workflow": { "source": { "source": "github", "repo": "<owner>/agent-workflow" } }
+    "agent-workflow": { "source": { "source": "github", "repo": "ezekohon/agent-workflow" } }
   },
   "enabledPlugins": { "agent-workflow@agent-workflow": true }
 }

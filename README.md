@@ -2,7 +2,7 @@
 
 A project-agnostic multi-repo agent workflow for Claude Code: skills, hooks, and scripts that take a ticket from "someone noticed it" to "PR open + ready for QA". See [docs/WORKFLOW.md](docs/WORKFLOW.md) for the flow and [docs/SKILLS.md](docs/SKILLS.md) for the skill catalog.
 
-**Use the skills in any project:** install the plugin with `/plugin install agent-workflow --marketplace <owner>/agent-workflow`. See [docs/PLUGIN.md](docs/PLUGIN.md).
+**Use the skills in any project:** install the plugin with `/plugin install agent-workflow --marketplace ezekohon/agent-workflow`. See [docs/PLUGIN.md](docs/PLUGIN.md).
 
 ## What is this repo?
 
