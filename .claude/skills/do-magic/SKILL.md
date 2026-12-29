@@ -1,13 +1,13 @@
 ---
 name: do-magic
-description: "Fully autonomous ticket-to-PR pipeline for a well-spec'd Linear ticket — investigate, implement (branch + code-review incl. impact), ship-it (verify gate + PR + QA handoff). Never stops for human input; makes reasonable calls and proceeds. Use when the user says \"do magic\", \"/do-magic\", \"just do it end to end\", or hands over a well-defined Linear ticket and wants a PR out the other end with no check-ins."
+description: "Fully autonomous ticket-to-PR pipeline for a well-spec'd Linear ticket — investigate, implement (branch + code-review incl. impact), ship-it (verify gate + PR + QA handoff), then a narrated video walkthrough of the feature. Never stops for human input; makes reasonable calls and proceeds. Use when the user says \"do magic\", \"/do-magic\", \"just do it end to end\", or hands over a well-defined Linear ticket and wants a PR out the other end with no check-ins."
 ---
 
 # Do Magic
 
 Runs the ticket workflow (`docs/WORKFLOW.md`) unattended:
 
-**/investigate → /implement → /ship-it**
+**/investigate → /implement → /ship-it → video walkthrough**
 
 Branching and `/code-review` run inside `/implement`; `/verify`, `/pr` and
 `/linear-qa-handoff` run inside `/ship-it`. Don't run them separately.
@@ -64,11 +64,54 @@ for hotfixes), Linear QA handoff. This invocation is the user's
 authorization to commit, push and post the Linear comment — don't pause to
 confirm.
 
-### Step 4 — Report
+### Step 4 — Video walkthrough
+
+Every finished ticket ends with a narrated video for the user: what the
+feature is, the screens, and what changed. Do it once the PR is open, without
+asking.
+
+1. **Write the scenes** in a `scenes.mjs` in your scratch folder; the format is
+   at the top of the recorder script. 1–3 minutes, in this order:
+   - a slide: the problem, and what is different now
+   - the feature used for real, start to finish; the screen before the change
+     too when it can still be shown
+   - a slide: what changed in the code, by file and in plain words
+   - a slide: what is not covered, and what to look at in review
+   Narrate in the language the user writes in, for someone who has not read
+   the ticket or the diff. No screens to show (backend only) → show the real
+   output on slides instead.
+2. **Run the app** from the branch on a free local port against a local test
+   database with made-up data, never production or real people's data. Reuse
+   the repo's e2e setup and personas. Open the pages once in `setup` so
+   compiling is not on camera, and undo settings in `teardown`.
+3. **Record**, from the repo being shipped:
+   `node "${CLAUDE_SKILL_DIR}/../../scripts/record_walkthrough.mjs" <scenes.mjs> <artifact-folder>/walkthrough.mp4`
+4. **Look at it before sending**: make a contact sheet
+   (`ffmpeg -i walkthrough.mp4 -vf "fps=1/4,scale=480:-1,tile=6x6" -frames:v 1 sheet.png`)
+   and check every scene is there, readable and free of error pages. Fix and
+   record again if not.
+5. **Put it at the top of the PR description.** `gh` uploads it and turns the
+   reference into an inline player; keep the rest of the body as it is. From
+   the artifact folder:
+   ```bash
+   { printf '## Walkthrough\n\n![Walkthrough](./walkthrough.mp4)\n\n'; gh pr view <pr-url> --json body -q .body; } > pr-body.md
+   gh pr edit <pr-url> --body-file pr-body.md --attach ./walkthrough.mp4
+   ```
+   Replacing an earlier video → drop its `## Walkthrough` section first. Then
+   read the body back and check it holds a `user-attachments` link. No
+   `--attach` in this `gh` → leave the PR as it is and say so in the report.
+6. **Send the file** to the user too (`SendUserFile` when available, else its
+   full path). Never commit it or upload it anywhere but the PR. Stop the
+   server you started.
+
+If recording fails after a real attempt, the PR still stands: say in the
+report that there is no video and why.
+
+### Step 5 — Report
 
 One line each: ticket, sub-repo(s), branch, implementation calls made
 without asking, impact verdict, verify result,
-PR URL, suggested follow-up tickets (not created). Flag anything you'd
+PR URL, the video, suggested follow-up tickets (not created). Flag anything you'd
 normally have asked about but decided autonomously.
 
 ## Rules
